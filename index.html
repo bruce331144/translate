@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>qym 项目资料分享</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1b2030; --muted:#5d667a;
+    --line:#e5e8f0; --accent:#2563eb; --accent-soft:#eaf1ff;
+    --code:#f1f3f8; --ok:#0f9d58;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#11141c; --card:#1a1f2b; --ink:#eef1f8; --muted:#a4adc0;
+      --line:#2b3242; --accent:#6ea0ff; --accent-soft:#1e2c47;
+      --code:#141925; --ok:#4ade80;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 20px 60px}
+  header{margin-bottom:28px}
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);
+    font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.4px}
+  h1{font-size:30px;margin:12px 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin-bottom:20px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+  .card h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:600;color:var(--ok);background:transparent;
+    border:1px solid var(--ok);border-radius:6px;padding:1px 7px}
+  .desc{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    background:var(--accent);color:#fff;font-weight:600;font-size:14px;
+    padding:11px 18px;border-radius:9px;margin:0 10px 10px 0;transition:opacity .15s,transform .15s}
+  .btn:hover{opacity:.9;transform:translateY(-1px)}
+  .btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn small{font-weight:400;opacity:.85;font-size:12px}
+  h3{font-size:14px;margin:22px 0 8px;color:var(--ink)}
+  ul{margin:0;padding-left:20px;font-size:14px}
+  li{margin:5px 0}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:9px;
+    padding:12px 14px;overflow-x:auto;font-size:13px;margin:8px 0 0}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  td a{color:var(--accent);text-decoration:none;font-weight:600}
+  td a:hover{text-decoration:underline}
+  .size{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted)}
+  footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
+  @media(max-width:600px){.wrap{padding:22px 14px 40px}.card{padding:20px 18px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">公开分享 · 无需登录</span>
+    <h1>qym 项目资料 · 精简版</h1>
+    <p class="sub">Translater 离线视频翻译软件（v1 最终版）与腾讯文档收集表抢填脚本 · 整理于 2026-12-31</p>
+    <div class="note">完整成品包 <code>Translater.zip</code>（565 MB）因体积超出本页托管限制，未包含在此精简版中，需另行分发；本页提供源码、脚本与完整使用说明。</div>
+  </header>
+
+  <section class="card">
+    <h2>Translater 1.0 <span class="tag">离线可用 · 无需 API Key</span></h2>
+    <p class="desc">框选视频区域，录制系统声音并定时识别，自动生成双语稿；支持关键词搜索、跳转原资料、导入本地音视频与导出双语 Markdown。已内置 base 语音识别与中英翻译模型，解压即用。</p>
+    <a class="btn" href="Translater-source.zip" download>⬇ 下载源码与测试 <small>Translater-source.zip · 37 KB</small></a>
+    <span class="size">完整成品包（Translater.zip · 565 MB）请另行分发</span>
+    <h3>使用说明</h3>
+    <ul>
+      <li>解压后双击 <code>Translater.exe</code>；请完整保留 <code>_internal</code>、<code>data</code>、<code>assets</code> 等目录，不要只复制 exe。</li>
+      <li>点击「框选区域」框住正在播放的视频 → 「开始同步记录」→「停止并生成双语稿」。</li>
+      <li>搜索框输入关键词可检索，双击结果跳转原资料；可导入本地音视频、导出双语 Markdown。</li>
+      <li>默认 base 均衡模型可完全离线使用；左侧可切换 small 高精度模型（首次需联网下载）。</li>
+      <li>浏览器字幕：在 Edge / Chrome 扩展管理页开启开发者模式，加载解压包内的 <code>browser_extension</code> 文件夹，再按软件内提示连接。</li>
+      <li>资料库、录音、模型和设置保存在 <code>data</code> 目录；删除资料不会删除原始音视频文件。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>腾讯文档收集表抢填脚本 <span class="tag">Python · 跨平台</span></h2>
+    <p class="desc">Playwright 驱动真实 Chromium 浏览器，轮询 / 监听表单开放后自动填写并提交。内置资源拦截、页面内毫秒级 DOM 监听、定时预热与持久化登录态。</p>
+    <a class="btn" href="form-snatch.zip" download>⬇ 下载脚本与说明 <small>form-snatch.zip · 7 KB</small></a>
+    <h3>快速开始</h3>
+    <pre><code>pip install playwright
+playwright install chromium
+python qq_form_snatch.py</code></pre>
+    <ul>
+      <li>运行前修改脚本顶部 <code>CONFIG</code> 区：<code>form_url</code>、<code>values_in_order</code>、<code>checkbox_choices</code>、<code>start_at</code>、<code>headless</code>。</li>
+      <li>首次运行请保持 <code>headless: False</code>，扫码登录一次后登录态保存在 <code>.browser_profile</code>。</li>
+      <li>提交成功后生成 <code>success_时间戳.png</code> 凭证截图。</li>
+      <li>仅用于本人有权填写或已获发起人许可的收集表；高频请求可能触发平台风控。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>文件清单</h2>
+    <table>
+      <thead><tr><th>文件</th><th>大小</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><a href="Translater-source.zip" download>Translater-source.zip</a></td><td class="size">36.6 KB</td><td>Python 源码、测试与打包配置</td></tr>
+        <tr><td><a href="form-snatch.zip" download>form-snatch.zip</a></td><td class="size">7.0 KB</td><td>收集表抢填脚本与使用说明</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>为控制体积与保护隐私，本页未包含 565 MB 成品包、构建中间产物、重复副本及个人资料库 / 令牌数据。</footer>
+</div>
+</body>
+</html>
